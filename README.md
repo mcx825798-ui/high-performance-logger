@@ -63,25 +63,6 @@ the server-side private key.
 On-disk layout: a file is a sequence of **chunks**; each chunk has a header (magic number, size,
 client ephemeral public key) followed by **items** (magic number, size, encrypted+compressed payload).
 
-### Source layout
-
-| Path | Responsibility |
-|------|----------------|
-| `logger/logger.h`, `log_common.h` | Public macros (`EXT_LOG_*`), log levels, compile-time level switch |
-| `logger/log_handle.*`, `log_factory.*` | `LogHandle` (dispatches to sinks) and a global factory/instance |
-| `logger/sinks/` | `LogSink` interface, `ConsoleSink`, `EffectiveSink` (encrypted file sink) |
-| `logger/formatter/` | Human-readable formatter and the binary/protobuf formatter |
-| `logger/compress/` | `Compression` interface with Zstd and zlib implementations |
-| `logger/crypt/` | ECDH key generation / shared secret and AES-CBC encryption |
-| `logger/mmap/` | Cross-platform memory-mapped file wrapper (`MMapAux`) |
-| `logger/context/` | Lightweight executor / thread pool / task runners (one-shot and repeated tasks) |
-| `logger/utils/` | File and system helpers, scoped timers |
-| `logger/proto/effective_msg.proto` | Wire format of a single log record |
-| `decode/` | Offline decoder tool |
-| `example/` | Runnable examples and micro-benchmarks |
-| `script/` | Build scripts (`build_linux.py`, `build_windows.py`) and a bundled `protoc` |
-| `logger/third_party/` | Vendored dependencies (see below) |
-
 ---
 
 ## Requirements
