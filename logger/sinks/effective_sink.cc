@@ -80,7 +80,7 @@ void EffectiveSink::Log(const LogMsg& msg) {
     WriteToCache_(encryped_buf_.data(), encryped_buf_.size());
   }
   if (NeedCacheToFile_()) {
-    if (is_slave_free_.load()) {  // 原子变量，如果slave_cache_是空的，才能交换
+    if (is_slave_free_.load()) {
       is_slave_free_.store(false);
       SwapCache_();
     }
@@ -151,7 +151,6 @@ void EffectiveSink::CacheToFile_() {
 }
 
 std::filesystem::path EffectiveSink::GetFilePath_() {
-  // file pattern：{prefix}_{datetime}.log or {prefix}_{datetime}_{index}.log
   auto GetDateTimePath = [this]() -> std::filesystem::path {
     std::time_t now = std::time(nullptr);
     std::tm tm;
